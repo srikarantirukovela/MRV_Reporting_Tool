@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Chat Assistant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container-fluid h-100">
+        <div class="row h-100">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar">
+                <div class="sidebar-header">
+                    <h5><i class="fas fa-database me-2"></i>Chat With AI</h5>
+                </div>
+                
+                <!-- <div class="sidebar-section">
+                    <h6><i class="fas fa-key me-2"></i>OpenAI API Key</h6>
+                    <div id="apiKeySection">
+                        <div class="input-group mb-2">
+                            <input type="password" id="apiKeyInput" class="form-control form-control-sm" 
+                                   placeholder="Enter your OpenAI API key..." 
+                                   autocomplete="off">
+                            <button id="saveApiKey" class="btn btn-outline-light btn-sm" type="button">
+                                <i class="fas fa-save"></i>
+                            </button>
+                        </div>
+                        <div id="apiKeyStatus" class="text-center">
+                            <small class="text-muted">AI features disabled</small>
+                        </div>
+                    </div>
+                </div> -->
+                
+                <!-- <div class="sidebar-section">
+                    <h6><i class="fas fa-info-circle me-2"></i>Connection Status</h6>
+                    <div id="connectionStatus" class="status-indicator">
+                        <i class="fas fa-spinner fa-spin me-2"></i>Checking...
+                    </div>
+                </div> -->
+                
+                <!-- <div class="sidebar-section">
+                    <h6><i class="fas fa-table me-2"></i>Database Schema</h6>
+                    <div id="schemaInfo" class="schema-container">
+                        <div class="text-muted">Loading schema...</div>
+                    </div>
+                </div> -->
+                
+                <!-- <div class="sidebar-section">
+                    <button id="clearChat" class="btn btn-outline-secondary btn-sm w-100">
+                        <i class="fas fa-trash me-2"></i>Clear Chat
+                    </button>
+                </div> -->
+                <!-- <div class="sidebar-section">
+  <button id="clearChat" class="btn btn-sm w-100" style="background-color:#343a40; color:white;">
+    <i class="fas fa-trash me-2"></i>Clear Chat
+  </button>
+</div> -->
+<div class="sidebar-section">
+            <style>
+        #clearChat:hover {
+            background-color: #1565c0 !important; /* lighter dark blue */
+        }
+        </style>
+
+  <button id="clearChat" class="btn btn-sm w-100" style="background-color:#0d47a1; color:white;">
+    <i class="fas fa-trash me-2"></i>Clear Chat
+  </button>
+</div>
+
+
+            </div>
+            
+            <!-- Main Chat Area -->
+            <div class="col-md-9 col-lg-10 main-content">
+                <div class="chat-header">
+                    <h4><i class="fas fa-comments me-2"></i>MRV Reporting Assistant</h4>
+                    <p class="text-muted mb-0">Ask questions about your database in natural language</p>
+                </div>
+                
+                <div class="chat-container">
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="message assistant-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-text">
+                                    Welcome! I’m your MRV reporting assistant. You can ask me questions about your reporting data, and I’ll show you clear reports, tables, or charts with the answers.
+                                    <br><br>
+                                    <strong>Example queries:</strong>
+                                    <ul>
+                                        <li>"Show me my facility's total CO2 equivalent emissions for 2023."</li>
+                                        <li>"Which facilities have not submitted their GHG emission data?"</li>
+                                        <li>"List the Available  Facilities "</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <div class="input-group">
+                            <input type="text" id="messageInput" class="form-control" 
+                                   placeholder="Ask a question about your database..." 
+                                   autocomplete="off">
+                            <button id="sendButton" class="btn btn-primary" type="button">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center py-4">
+                    <div class="spinner-border text-primary mb-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <h5>Processing your query...</h5>
+                    <p class="text-muted mb-0">Generating Your Report and fetching results</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="/static/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+</body>
+</html>
